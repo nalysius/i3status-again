@@ -7,3 +7,4 @@ pub mod load;
 pub mod sndio;
 pub mod statvfs;
 pub mod sysctl;
+pub mod wireless;

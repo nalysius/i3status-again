@@ -3,4 +3,5 @@
 //! found in OpenBSD.
 //! See /usr/include/net80211/ieee80211.h and /usr/include/net80211/ieee80211_ioctl.h
 
-mod ieee80211;
+pub mod ieee80211;
+pub mod ieee80211_ioctl;

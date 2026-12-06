@@ -1,7 +1,7 @@
 //! The sensors::wireless::openbsd::headers::ieee80211 module implements
 //! the /usr/include/net80211/ieee80211.h header.
 
-use libc::c_int;
+use libc::{c_int, c_uint};
 
 /// Size of 801.11 address
 pub const IEEE80211_ADDR_LEN: c_int = 6;
@@ -11,9 +11,9 @@ pub const IEEE80211_ADDR_LEN: c_int = 6;
 pub struct ieee80211_frame {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_addr1: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr2: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr3: [u8; IEEE80211_ADDR_LEN],
+    pub i_addr1: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr2: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr3: [u8; IEEE80211_ADDR_LEN as usize],
     pub i_seq: [u8; 2],
 }
 
@@ -21,9 +21,9 @@ pub struct ieee80211_frame {
 pub struct ieee80211_qosframe {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_addr1: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr2: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr3: [u8; IEEE80211_ADDR_LEN],
+    pub i_addr1: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr2: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr3: [u8; IEEE80211_ADDR_LEN as usize],
     pub i_seq: [u8; 2],
     pub i_qos: [u8; 2],
 }
@@ -32,9 +32,9 @@ pub struct ieee80211_qosframe {
 pub struct ieee80211_htframe {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_addr1: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr2: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr3: [u8; IEEE80211_ADDR_LEN],
+    pub i_addr1: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr2: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr3: [u8; IEEE80211_ADDR_LEN as usize],
     pub i_seq: [u8; 2],
     pub i_qos: [u8; 2],
     pub i_ht: [u8; 4],
@@ -44,22 +44,22 @@ pub struct ieee80211_htframe {
 pub struct ieee80211_frame_addr4 {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_addr1: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr2: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr3: [u8; IEEE80211_ADDR_LEN],
+    pub i_addr1: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr2: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr3: [u8; IEEE80211_ADDR_LEN as usize],
     pub i_seq: [u8; 2],
-    pub i_addr4: [u8; IEEE80211_ADDR_LEN],
+    pub i_addr4: [u8; IEEE80211_ADDR_LEN as usize],
 }
 
 #[repr(C, packed)]
 pub struct ieee80211_qosframe_addr4 {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_addr1: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr2: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr3: [u8; IEEE80211_ADDR_LEN],
+    pub i_addr1: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr2: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr3: [u8; IEEE80211_ADDR_LEN as usize],
     pub i_seq: [u8; 2],
-    pub i_addr4: [u8; IEEE80211_ADDR_LEN],
+    pub i_addr4: [u8; IEEE80211_ADDR_LEN as usize],
     pub i_qos: [u8; 2],
 }
 
@@ -67,11 +67,11 @@ pub struct ieee80211_qosframe_addr4 {
 pub struct ieee80211_htframe_addr4 {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_addr1: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr2: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr3: [u8; IEEE80211_ADDR_LEN],
+    pub i_addr1: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr2: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr3: [u8; IEEE80211_ADDR_LEN as usize],
     pub i_seq: [u8; 2],
-    pub i_addr4: [u8; IEEE80211_ADDR_LEN],
+    pub i_addr4: [u8; IEEE80211_ADDR_LEN as usize],
     pub i_qos: [u8; 2],
     pub i_ht: [u8; 4],
 }
@@ -143,7 +143,7 @@ pub const IEEE80211_SEQ_FRAG_SHIFT: c_int = 0;
 pub const IEEE80211_SEQ_SEQ_MASK: c_int = 0xfff0;
 pub const IEEE80211_SEQ_SEQ_SHIFT: c_int = 4;
 
-pub const IEEE80211_NWID_LEN_: c_int = 32;
+pub const IEEE80211_NWID_LEN: c_int = 32;
 pub const IEEE80211_MMIE_LEN: c_int = 18;
 
 pub const IEEE80211_QOS_TXOP: c_int = 0xff00;
@@ -176,46 +176,46 @@ pub const IEEE80211_WMM_IE_STA_QOSINFO_SP_SHIFT: c_int = 5;
 pub struct ieee80211_frame_min {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_addr1: [u8; IEEE80211_ADDR_LEN],
-    pub i_addr2: [u8; IEEE80211_ADDR_LEN],
+    pub i_addr1: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_addr2: [u8; IEEE80211_ADDR_LEN as usize],
 }
 
 #[repr(C, packed)]
 pub struct ieee80211_frame_rts {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_ra: [u8; IEEE80211_ADDR_LEN],
-    pub i_ta: [u8; IEEE80211_ADDR_LEN],
+    pub i_ra: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_ta: [u8; IEEE80211_ADDR_LEN as usize],
 }
 
 #[repr(C, packed)]
 pub struct ieee80211_frame_cts {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_ra: [u8; IEEE80211_ADDR_LEN],
+    pub i_ra: [u8; IEEE80211_ADDR_LEN as usize],
 }
 
 #[repr(C, packed)]
 pub struct ieee80211_frame_ack {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_ra: [u8; IEEE80211_ADDR_LEN],
+    pub i_ra: [u8; IEEE80211_ADDR_LEN as usize],
 }
 
 #[repr(C, packed)]
 pub struct ieee80211_frame_pspoll {
     pub i_fc: [u8; 2],
     pub i_aid: [u8; 2],
-    pub i_bssid: [u8; IEEE80211_ADDR_LEN],
-    pub i_ta: [u8; IEEE80211_ADDR_LEN],
+    pub i_bssid: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_ta: [u8; IEEE80211_ADDR_LEN as usize],
 }
 
 #[repr(C, packed)]
 pub struct ieee80211_frame_cfend {
     pub i_fc: [u8; 2],
     pub i_dur: [u8; 2],
-    pub i_ra: [u8; IEEE80211_ADDR_LEN],
-    pub i_bssid: [u8; IEEE80211_ADDR_LEN],
+    pub i_ra: [u8; IEEE80211_ADDR_LEN as usize],
+    pub i_bssid: [u8; IEEE80211_ADDR_LEN as usize],
 }
 
 pub const IEEE80211_CAPINFO_ESS: c_int = 0x0001;
@@ -474,14 +474,14 @@ pub const IEEE80211_HTCAP_LSIGTXOPPROT: c_int = 0x00008000;
 
 pub const IEEE80211_AMPDU_PARAM_LE: c_int = 0x03;
 pub const IEEE80211_AMPDU_PARAM_SS: c_int = 0x1c;
-pub const IEEE80211_AMPDU_PARAM_SS_NONE: c_int = (0 << 2);
-pub const IEEE80211_AMPDU_PARAM_SS_0_25: c_int = (1 << 2);
-pub const IEEE80211_AMPDU_PARAM_SS_0_5: c_int = (2 << 2);
-pub const IEEE80211_AMPDU_PARAM_SS_1: c_int = (3 << 2);
-pub const IEEE80211_AMPDU_PARAM_SS_2: c_int = (4 << 2);
-pub const IEEE80211_AMPDU_PARAM_SS_4: c_int = (5 << 2);
-pub const IEEE80211_AMPDU_PARAM_SS_8: c_int = (6 << 2);
-pub const IEEE80211_AMPDU_PARAM_SS_16: c_int = (7 << 2);
+pub const IEEE80211_AMPDU_PARAM_SS_NONE: c_int = 0 << 2;
+pub const IEEE80211_AMPDU_PARAM_SS_0_25: c_int = 1 << 2;
+pub const IEEE80211_AMPDU_PARAM_SS_0_5: c_int = 2 << 2;
+pub const IEEE80211_AMPDU_PARAM_SS_1: c_int = 3 << 2;
+pub const IEEE80211_AMPDU_PARAM_SS_2: c_int = 4 << 2;
+pub const IEEE80211_AMPDU_PARAM_SS_4: c_int = 5 << 2;
+pub const IEEE80211_AMPDU_PARAM_SS_8: c_int = 6 << 2;
+pub const IEEE80211_AMPDU_PARAM_SS_16: c_int = 7 << 2;
 
 pub const IEEE80211_MCS_RX_RATE_HIGH: c_int = 0x03ff;
 
@@ -565,50 +565,50 @@ pub const IEEE80211_HTOP2_LSIGTXOP: c_int = 0x0200;
 pub const IEEE80211_HTOP2_PCOACTIVE: c_int = 0x0400;
 pub const IEEE80211_HTOP2_PCOPHASE40: c_int = 0x0800;
 
-pub const IEEE80211_VHTCAP_MAX_MPDU_LENGTH_MASK: c_int = 0x00000003;
-pub const IEEE80211_VHTCAP_MAX_MPDU_LENGTH_SHIFT: c_int = 0;
-pub const IEEE80211_VHTCAP_MAX_MPDU_LENGTH_3895: c_int = 0;
-pub const IEEE80211_VHTCAP_MAX_MPDU_LENGTH_7991: c_int = 1;
-pub const IEEE80211_VHTCAP_MAX_MPDU_LENGTH_11454: c_int = 2;
-pub const IEEE80211_VHTCAP_CHAN_WIDTH_MASK_: c_int = 0x0c;
-pub const IEEE80211_VHTCAP_CHAN_WIDTH_SHIFT: c_int = 2;
-pub const IEEE80211_VHTCAP_CHAN_WIDTH_80: c_int = 0;
-pub const IEEE80211_VHTCAP_CHAN_WIDTH_160: c_int = 1;
-pub const IEEE80211_VHTCAP_CHAN_WIDTH_160_8080: c_int = 2;
-pub const IEEE80211_VHTCAP_RX_LDPC: c_int = 0x00000010;
-pub const IEEE80211_VHTCAP_SGI80: c_int = 0x00000020;
-pub const IEEE80211_VHTCAP_SGI160: c_int = 0x00000040;
-pub const IEEE80211_VHTCAP_TX_STBC: c_int = 0x00000080;
-pub const IEEE80211_VHTCAP_RX_STBC_SS_MASK: c_int = 0x00000700;
-pub const IEEE80211_VHTCAP_RX_STBC_SS_SHIFT: c_int = 8;
-pub const IEEE80211_VHTCAP_SU_BEAMFORMER: c_int = 0x00000800;
-pub const IEEE80211_VHTCAP_SU_BEAMFORMEE: c_int = 0x00001000;
-pub const IEEE80211_VHTCAP_BEAMFORMEE_STS_MASK: c_int = 0x0000e000;
-pub const IEEE80211_VHTCAP_BEAMFORMEE_STS_SHIFT: c_int = 13;
-pub const IEEE80211_VHTCAP_NUM_STS_MASK: c_int = 0x00070000;
-pub const IEEE80211_VHTCAP_NUM_STS_SHIFT: c_int = 16;
-pub const IEEE80211_VHTCAP_MU_BEAMFORMER: c_int = 0x00080000;
-pub const IEEE80211_VHTCAP_MU_BEAMFORMEE: c_int = 0x00100000;
-pub const IEEE80211_VHTCAP_TXOP_PS: c_int = 0x00200000;
-pub const IEEE80211_VHTCAP_HTC_VHT: c_int = 0x00400000;
-pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_MASK: c_int = 0x03800000;
-pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_SHIFT: c_int = 23;
-pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_8K: c_int = 0;
-pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_16K: c_int = 1;
-pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_32K: c_int = 2;
-pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_64K: c_int = 3;
-pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_128K: c_int = 4;
-pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_256K: c_int = 5;
-pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_512K: c_int = 6;
-pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_1024K: c_int = 7;
-pub const IEEE80211_VHTCAP_LINK_ADAPT_MASK: c_int = 0x0c000000;
-pub const IEEE80211_VHTCAP_LINK_ADAPT_SHIFT: c_int = 26;
-pub const IEEE80211_VHTCAP_LINK_ADAPT_UNSOL_MFB: c_int = 2;
-pub const IEEE80211_VHTCAP_LINK_ADAPT_MRQ_MFB: c_int = 3;
-pub const IEEE80211_VHTCAP_RX_ANT_PATTERN: c_int = 0x10000000;
-pub const IEEE80211_VHTCAP_TX_ANT_PATTERN: c_int = 0x20000000;
-pub const IEEE80211_VHTCAP_EXT_NSS_BW_SHIFT: c_int = 30;
-pub const IEEE80211_VHTCAP_EXT_NSS_BW_MASK: c_int = 0xc0000000;
+pub const IEEE80211_VHTCAP_MAX_MPDU_LENGTH_MASK: c_uint = 0x00000003;
+pub const IEEE80211_VHTCAP_MAX_MPDU_LENGTH_SHIFT: c_uint = 0;
+pub const IEEE80211_VHTCAP_MAX_MPDU_LENGTH_3895: c_uint = 0;
+pub const IEEE80211_VHTCAP_MAX_MPDU_LENGTH_7991: c_uint = 1;
+pub const IEEE80211_VHTCAP_MAX_MPDU_LENGTH_11454: c_uint = 2;
+pub const IEEE80211_VHTCAP_CHAN_WIDTH_MASK_: c_uint = 0x0c;
+pub const IEEE80211_VHTCAP_CHAN_WIDTH_SHIFT: c_uint = 2;
+pub const IEEE80211_VHTCAP_CHAN_WIDTH_80: c_uint = 0;
+pub const IEEE80211_VHTCAP_CHAN_WIDTH_160: c_uint = 1;
+pub const IEEE80211_VHTCAP_CHAN_WIDTH_160_8080: c_uint = 2;
+pub const IEEE80211_VHTCAP_RX_LDPC: c_uint = 0x00000010;
+pub const IEEE80211_VHTCAP_SGI80: c_uint = 0x00000020;
+pub const IEEE80211_VHTCAP_SGI160: c_uint = 0x00000040;
+pub const IEEE80211_VHTCAP_TX_STBC: c_uint = 0x00000080;
+pub const IEEE80211_VHTCAP_RX_STBC_SS_MASK: c_uint = 0x00000700;
+pub const IEEE80211_VHTCAP_RX_STBC_SS_SHIFT: c_uint = 8;
+pub const IEEE80211_VHTCAP_SU_BEAMFORMER: c_uint = 0x00000800;
+pub const IEEE80211_VHTCAP_SU_BEAMFORMEE: c_uint = 0x00001000;
+pub const IEEE80211_VHTCAP_BEAMFORMEE_STS_MASK: c_uint = 0x0000e000;
+pub const IEEE80211_VHTCAP_BEAMFORMEE_STS_SHIFT: c_uint = 13;
+pub const IEEE80211_VHTCAP_NUM_STS_MASK: c_uint = 0x00070000;
+pub const IEEE80211_VHTCAP_NUM_STS_SHIFT: c_uint = 16;
+pub const IEEE80211_VHTCAP_MU_BEAMFORMER: c_uint = 0x00080000;
+pub const IEEE80211_VHTCAP_MU_BEAMFORMEE: c_uint = 0x00100000;
+pub const IEEE80211_VHTCAP_TXOP_PS: c_uint = 0x00200000;
+pub const IEEE80211_VHTCAP_HTC_VHT: c_uint = 0x00400000;
+pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_MASK: c_uint = 0x03800000;
+pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_SHIFT: c_uint = 23;
+pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_8K: c_uint = 0;
+pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_16K: c_uint = 1;
+pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_32K: c_uint = 2;
+pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_64K: c_uint = 3;
+pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_128K: c_uint = 4;
+pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_256K: c_uint = 5;
+pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_512K: c_uint = 6;
+pub const IEEE80211_VHTCAP_MAX_AMPDU_LEN_1024K: c_uint = 7;
+pub const IEEE80211_VHTCAP_LINK_ADAPT_MASK: c_uint = 0x0c000000;
+pub const IEEE80211_VHTCAP_LINK_ADAPT_SHIFT: c_uint = 26;
+pub const IEEE80211_VHTCAP_LINK_ADAPT_UNSOL_MFB: c_uint = 2;
+pub const IEEE80211_VHTCAP_LINK_ADAPT_MRQ_MFB: c_uint = 3;
+pub const IEEE80211_VHTCAP_RX_ANT_PATTERN: c_uint = 0x10000000;
+pub const IEEE80211_VHTCAP_TX_ANT_PATTERN: c_uint = 0x20000000;
+pub const IEEE80211_VHTCAP_EXT_NSS_BW_SHIFT: c_uint = 30;
+pub const IEEE80211_VHTCAP_EXT_NSS_BW_MASK: c_uint = 0xc0000000;
 
 pub const IEEE80211_VHT_MCS_0_7: c_int = 0;
 pub const IEEE80211_VHT_MCS_0_8: c_int = 1;
@@ -617,7 +617,7 @@ pub const IEEE80211_VHT_MCS_SS_NOT_SUPP: c_int = 3;
 
 pub const IEEE80211_VHT_MAX_LGI_MBIT_S_MASK: c_int = 0x1fff;
 pub const IEEE80211_VHT_MAX_LGI_MBIT_S_SHIFT: c_int = 0;
-pub const IEEE80211_VHT_EXT_NSS_BW_CAPABLE: c_int = (1 << 13);
+pub const IEEE80211_VHT_EXT_NSS_BW_CAPABLE: c_int = 1 << 13;
 
 pub const IEEE80211_VHT_NUM_SS: c_int = 8;
 
@@ -631,12 +631,12 @@ pub const IEEE80211_VHTOP0_CHAN_WIDTH_8080: c_int = 3;
 pub const IEEE80211_HE_MAC_CAPS_LEN: c_int = 6;
 pub const IEEE80211_HE_PHY_CAPS_LEN: c_int = 11;
 pub const IEEE80211_HE_CAPS_FIXED_LEN: c_int =
-    (IEEE80211_HE_MAC_CAPS_LEN + IEEE80211_HE_PHY_CAPS_LEN);
+    IEEE80211_HE_MAC_CAPS_LEN + IEEE80211_HE_PHY_CAPS_LEN;
 
 pub const IEEE80211_HE_MCS_NSS_80_LEN: c_int = 4;
 
 pub const IEEE80211_HE_CAPS_MINLEN: c_int =
-    (1 + IEEE80211_HE_CAPS_FIXED_LEN + IEEE80211_HE_MCS_NSS_80_LEN);
+    1 + IEEE80211_HE_CAPS_FIXED_LEN + IEEE80211_HE_MCS_NSS_80_LEN;
 
 pub const IEEE80211_HE_PHYCAP0_CHAN_WIDTH_40_IN_2G: c_int = 0x02;
 pub const IEEE80211_HE_PHYCAP0_CHAN_WIDTH_40_80_IN_5G: c_int = 0x04;
@@ -653,7 +653,7 @@ pub const IEEE80211_HE_NUM_SS: c_int = 8;
 pub const IEEE80211_HEOP_PARAMS_LEN: c_int = 4;
 pub const IEEE80211_HEOP_BASIC_MCS_LEN: c_int = 2;
 pub const IEEE80211_HEOP_FIXED_LEN: c_int =
-    (IEEE80211_HEOP_PARAMS_LEN + IEEE80211_HEOP_BASIC_MCS_LEN);
+    IEEE80211_HEOP_PARAMS_LEN + IEEE80211_HEOP_BASIC_MCS_LEN;
 
 #[repr(C)]
 pub enum ieee80211_edca_ac {
@@ -753,7 +753,7 @@ pub const IEEE80211_WEP_KIDLEN: c_int = 1;
 pub const IEEE80211_WEP_CRCLEN: c_int = 4;
 pub const IEEE80211_CRC_LEN: c_int = 4;
 pub const IEEE80211_WEP_TOTLEN: c_int =
-    (IEEE80211_WEP_IVLEN + IEEE80211_WEP_KIDLEN + IEEE80211_WEP_CRCLEN);
+    IEEE80211_WEP_IVLEN + IEEE80211_WEP_KIDLEN + IEEE80211_WEP_CRCLEN;
 
 pub const IEEE80211_WEP_EXTIV: c_int = 0x20;
 pub const IEEE80211_WEP_EXTIVLEN: c_int = 4;
@@ -762,21 +762,20 @@ pub const IEEE80211_WEP_MICLEN: c_int = 8;
 pub const IEEE80211_MTU_MAX: c_int = 2290;
 pub const IEEE80211_MTU_MIN: c_int = 32;
 
-pub const IEEE80211_MAX_LEN: c_int = (2300
-    + IEEE80211_CRC_LEN
-    + (IEEE80211_WEP_IVLEN + IEEE80211_WEP_KIDLEN + IEEE80211_WEP_CRCLEN));
+pub const IEEE80211_MAX_LEN: c_int =
+    2300 + IEEE80211_CRC_LEN + IEEE80211_WEP_IVLEN + IEEE80211_WEP_KIDLEN + IEEE80211_WEP_CRCLEN;
 
 pub const IEEE80211_ACK_LEN: c_int =
-    (std::mem::size_of::<ieee80211_frame_ack>() + IEEE80211_CRC_LEN);
+    std::mem::size_of::<ieee80211_frame_ack>() as c_int + IEEE80211_CRC_LEN;
 pub const IEEE80211_MIN_LEN: c_int =
-    (std::mem::size_of::<ieee80211_frame_min>() + IEEE80211_CRC_LEN);
+    std::mem::size_of::<ieee80211_frame_min>() as c_int + IEEE80211_CRC_LEN;
 
 pub const IEEE80211_AID_MAX: c_int = 2007;
 pub const IEEE80211_AID_DEF: c_int = 1800;
 
 pub const IEEE80211_RTS_DEFAULT: c_int = 512;
 pub const IEEE80211_RTS_MIN: c_int = 1;
-pub const IEEE80211_RTS_MAX: c_int = IEEE80211_MAX_LEN;
+pub const IEEE80211_RTS_MAX: c_int = IEEE80211_MAX_LEN as c_int;
 
 pub const IEEE80211_PLCP_SERVICE: c_int = 0x00;
 pub const IEEE80211_PLCP_SERVICE_PBCC: c_int = 0x08;
@@ -786,11 +785,11 @@ pub const IEEE80211_DUR_TU: c_int = 1024;
 pub const IEEE80211_DUR_DS_LONG_PREAMBLE: c_int = 144;
 pub const IEEE80211_DUR_DS_SHORT_PREAMBLE: c_int = 72;
 pub const IEEE80211_DUR_DS_PREAMBLE_DIFFERENCE: c_int =
-    (IEEE80211_DUR_DS_LONG_PREAMBLE - IEEE80211_DUR_DS_SHORT_PREAMBLE);
+    IEEE80211_DUR_DS_LONG_PREAMBLE - IEEE80211_DUR_DS_SHORT_PREAMBLE;
 pub const IEEE80211_DUR_DS_FAST_PLCPHDR: c_int = 24;
 pub const IEEE80211_DUR_DS_SLOW_PLCPHDR: c_int = 48;
 pub const IEEE80211_DUR_DS_PLCPHDR_DIFFERENCE: c_int =
-    (IEEE80211_DUR_DS_SLOW_PLCPHDR - IEEE80211_DUR_DS_FAST_PLCPHDR);
+    IEEE80211_DUR_DS_SLOW_PLCPHDR - IEEE80211_DUR_DS_FAST_PLCPHDR;
 pub const IEEE80211_DUR_DS_SLOW_ACK: c_int = 112;
 pub const IEEE80211_DUR_DS_FAST_ACK: c_int = 56;
 pub const IEEE80211_DUR_DS_SLOW_CTS: c_int = 112;
@@ -798,13 +797,13 @@ pub const IEEE80211_DUR_DS_FAST_CTS: c_int = 56;
 pub const IEEE80211_DUR_DS_SLOT: c_int = 20;
 pub const IEEE80211_DUR_DS_SHSLOT: c_int = 9;
 pub const IEEE80211_DUR_DS_SIFS: c_int = 10;
-pub const IEEE80211_DUR_DS_PIFS: c_int = (IEEE80211_DUR_DS_SIFS + IEEE80211_DUR_DS_SLOT);
-pub const IEEE80211_DUR_DS_DIFS: c_int = (IEEE80211_DUR_DS_SIFS + 2 * IEEE80211_DUR_DS_SLOT);
-pub const IEEE80211_DUR_DS_EIFS: c_int = (IEEE80211_DUR_DS_SIFS
+pub const IEEE80211_DUR_DS_PIFS: c_int = IEEE80211_DUR_DS_SIFS + IEEE80211_DUR_DS_SLOT;
+pub const IEEE80211_DUR_DS_DIFS: c_int = IEEE80211_DUR_DS_SIFS + 2 * IEEE80211_DUR_DS_SLOT;
+pub const IEEE80211_DUR_DS_EIFS: c_int = IEEE80211_DUR_DS_SIFS
     + IEEE80211_DUR_DS_SLOW_ACK
     + IEEE80211_DUR_DS_LONG_PREAMBLE
     + IEEE80211_DUR_DS_SLOW_PLCPHDR
-    + IEEE80211_DUR_DIFS);
+    + IEEE80211_DUR_DS_DIFS;
 
 pub const EAPOL_KEY_NONCE_LEN: c_int = 32;
 pub const EAPOL_KEY_IV_LEN: c_int = 16;
@@ -823,15 +822,15 @@ pub const EAPOL_KEY_VERSION_MASK: c_int = 0x7;
 pub const EAPOL_KEY_DESC_V1: c_int = 1;
 pub const EAPOL_KEY_DESC_V2: c_int = 2;
 pub const EAPOL_KEY_DESC_V3: c_int = 3;
-pub const EAPOL_KEY_PAIRWISE: c_int = (1 << 3);
-pub const EAPOL_KEY_INSTALL: c_int = (1 << 6);
-pub const EAPOL_KEY_KEYACK: c_int = (1 << 7);
-pub const EAPOL_KEY_KEYMIC: c_int = (1 << 8);
-pub const EAPOL_KEY_SECURE: c_int = (1 << 9);
-pub const EAPOL_KEY_ERROR: c_int = (1 << 10);
-pub const EAPOL_KEY_REQUEST: c_int = (1 << 11);
-pub const EAPOL_KEY_ENCRYPTED: c_int = (1 << 12);
-pub const EAPOL_KEY_SMK: c_int = (1 << 13);
+pub const EAPOL_KEY_PAIRWISE: c_int = 1 << 3;
+pub const EAPOL_KEY_INSTALL: c_int = 1 << 6;
+pub const EAPOL_KEY_KEYACK: c_int = 1 << 7;
+pub const EAPOL_KEY_KEYMIC: c_int = 1 << 8;
+pub const EAPOL_KEY_SECURE: c_int = 1 << 9;
+pub const EAPOL_KEY_ERROR: c_int = 1 << 10;
+pub const EAPOL_KEY_REQUEST: c_int = 1 << 11;
+pub const EAPOL_KEY_ENCRYPTED: c_int = 1 << 12;
+pub const EAPOL_KEY_SMK: c_int = 1 << 13;
 pub const EAPOL_KEY_WPA_KID_MASK: c_int = 0x03;
 pub const EAPOL_KEY_WPA_KID_SHIFT: c_int = 4;
 pub const EAPOL_KEY_WPA_TX: c_int = EAPOL_KEY_INSTALL;
@@ -845,11 +844,11 @@ pub struct ieee80211_eapol_key {
     pub info: [u8; 2],
     pub keylen: [u8; 2],
     pub replaycnt: [u8; 8],
-    pub nonce: [u8; EAPOL_KEY_NONCE_LEN],
-    pub iv: [u8; EAPOL_KEY_IV_LEN],
+    pub nonce: [u8; EAPOL_KEY_NONCE_LEN as usize],
+    pub iv: [u8; EAPOL_KEY_IV_LEN as usize],
     pub rsc: [u8; 8],
     pub reserved: [u8; 8],
-    pub mic: [u8; EAPOL_KEY_MIC_LEN],
+    pub mic: [u8; EAPOL_KEY_MIC_LEN as usize],
     pub paylen: [u8; 2],
 }
 

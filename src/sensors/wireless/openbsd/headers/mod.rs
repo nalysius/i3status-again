@@ -5,5 +5,5 @@
 
 pub mod ieee80211;
 pub mod ieee80211_ioctl;
-//pub mod ieee80211_proto;
+pub mod ieee80211_proto;
 pub mod select;

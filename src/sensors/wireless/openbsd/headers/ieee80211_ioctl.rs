@@ -1,11 +1,11 @@
 //! The sensors::wireless::openbsd::headers::ieee80211_ioctl module implements
 //! the /usr/include/net80211/ieee80211_ioctl.h header.
 
-use libc::{IFNAMSIZ, c_char, c_int, c_uint, size_t};
 use super::ieee80211::{
     IEEE80211_ADDR_LEN, IEEE80211_NWID_LEN, IEEE80211_RATE_MAXSIZE, IEEE80211_WEP_NKID,
 };
 use super::select::{NBBY, howmany};
+use libc::{IFNAMSIZ, c_char, c_int, c_uint, size_t};
 
 #[repr(C)]
 pub struct ieee80211_stats {

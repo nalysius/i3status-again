@@ -1,8 +1,16 @@
 //! The sensors::wireless::openbsd::headers::if_ether module implements
 //! the /usr/include/netinet/if_ether.h header.
 
-use libc::{RTF_PROTO1, RTF_PROTO3, arphdr, c_char, c_int, c_uint, c_ulonglong, in_addr};
-
+use crate::{
+    arphdr,
+    c_int,
+    c_uchar,
+    c_uint,
+    c_ulonglong,
+    in_addr,
+    RTF_PROTO1,
+    RTF_PROTO3,
+};
 pub const ETHER_ADDR_LEN: c_int = 6;
 pub const ETHER_TYPE_LEN: c_int = 2;
 pub const ETHER_CRC_LEN: c_int = 4;
@@ -28,16 +36,16 @@ pub struct ether_addr {
 pub struct ether_header {
     pub ether_dhost: [u8; ETHER_ADDR_LEN as usize],
     pub ether_shost: [u8; ETHER_ADDR_LEN as usize],
-    pub ether_type_len: u16,
+    pub ether_type: u16,
 }
 
 #[repr(C)]
 pub struct ether_vlan_header {
-    pub evl_dhost: [c_char; ETHER_ADDR_LEN as usize],
-    pub evl_shost: [c_char; ETHER_ADDR_LEN as usize],
+    pub evl_dhost: [c_uchar; ETHER_ADDR_LEN as usize],
+    pub evl_shost: [c_uchar; ETHER_ADDR_LEN as usize],
     pub evl_encap_proto: u16,
     pub evl_tag: u16,
-    pub evl_proto: u16,
+        pub evl_proto: u16,
 }
 
 pub const EVL_VLID_MASK: c_int = 0xFFF;
@@ -69,7 +77,7 @@ pub struct ether_arp {
     pub arp_sha: [u8; ETHER_ADDR_LEN as usize],
     pub arp_spa: [u8; 4],
     pub arp_tha: [u8; ETHER_ADDR_LEN as usize],
-    pub erp_tpa: [u8; 4],
+    pub arp_tpa: [u8; 4],
 }
 
 #[repr(C)]

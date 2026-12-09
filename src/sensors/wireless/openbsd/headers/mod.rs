@@ -8,5 +8,5 @@ pub mod ieee80211_crypto;
 pub mod ieee80211_ioctl;
 pub mod ieee80211_proto;
 pub mod ieee80211_var;
+pub mod if_ether;
 pub mod select;
-
